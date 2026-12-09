@@ -6,7 +6,7 @@
 
     <groupId>guiadaservas</groupId>
     <artifactId>guia-das-ervas</artifactId>
-    <version>0.1.0</version>
+    <version>0.2.0</version>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
@@ -14,6 +14,13 @@
     </properties>
 
     <dependencies>
+        <!-- Driver do MySQL: é ele que o JDBC usa para falar com o banco. -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.4.0</version>
+        </dependency>
+
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -28,6 +35,22 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
+                <configuration>
+                    <systemPropertyVariables>
+                        <!-- Faz os testes usarem o banco guiadaservas_teste, nunca o de verdade. -->
+                        <guiadaservas.teste>true</guiadaservas.teste>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+
+            <!-- Permite rodar o sistema com: mvn compile exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>guiadaservas.visao.Principal</mainClass>
+                </configuration>
             </plugin>
         </plugins>
     </build>

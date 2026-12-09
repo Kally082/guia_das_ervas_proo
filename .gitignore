@@ -1,3 +1,4 @@
 target/
 .vscode/
 *.class
+config/banco.properties
