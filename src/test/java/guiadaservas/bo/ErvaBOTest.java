@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import guiadaservas.dao.ErvaDAO;
+import guiadaservas.dao.ErvaDAOMemoria;
 import guiadaservas.excecao.ContraindicacaoObrigatoriaException;
 import guiadaservas.excecao.ErvaDuplicadaException;
 import guiadaservas.excecao.ErvaNaoEncontradaException;
@@ -34,7 +35,7 @@ class ErvaBOTest {
 
     @BeforeEach
     void prepararCenario() throws IOException {
-        ervaBO = new ErvaBO(new ErvaDAO());
+        ervaBO = new ErvaBO(new ErvaDAOMemoria());
         caminhoDaFoto = Files.createFile(pastaTemporaria.resolve("erva.jpg")).toString();
     }
 
