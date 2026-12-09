@@ -53,6 +53,21 @@ public class Erva {
         fornecedores.add(fornecedor);
     }
 
+    public void removerFornecedor(Fornecedor fornecedor) {
+        fornecedores.remove(fornecedor);
+    }
+
+    // Usados quando um sintoma ou fornecedor é editado: a erva troca o antigo pelo novo.
+    public void substituirSintoma(Sintoma antigo, Sintoma novo) {
+        sintomas.remove(antigo);
+        sintomas.add(novo);
+    }
+
+    public void substituirFornecedor(Fornecedor antigo, Fornecedor novo) {
+        fornecedores.remove(antigo);
+        fornecedores.add(novo);
+    }
+
     public int obterId() {
         return id;
     }

@@ -50,11 +50,19 @@ public abstract class Usuario {
         return id;
     }
 
+    public void definirId(int id) {
+        this.id = id;
+    }
+
     public String obterNome() {
         return nome;
     }
 
     public String obterEmail() {
         return email;
+    }
+
+    public String obterSenhaHash() {
+        return senhaHash;
     }
 }
