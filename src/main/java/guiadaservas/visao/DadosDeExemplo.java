@@ -42,6 +42,7 @@ public class DadosDeExemplo {
         Sintoma colica = sintomaBO.cadastrar(new Sintoma("Cólica", "Desconforto abdominal na região do abdome ou virilha."));
         Sintoma enjoo = sintomaBO.cadastrar(new Sintoma("Enjoo", "Mal-estar com vontade de vomitar."));
         Sintoma ma = sintomaBO.cadastrar(new Sintoma("Má digestão", "Sensação de peso ou inchaço abdominal após comer."));
+        Sintoma insônia = sintomaBO.cadastrar(new Sintoma("Insônia", "Dificuldade para adormecer ou manter o sono."));
 
         Fornecedor casaDasErvas = fornecedorBO.cadastrar(new Fornecedor("Casa das Ervas (exemplo)",
                 "(00) 00000-0000", "https://exemplo.com.br", "Cidade Exemplo"));
@@ -63,6 +64,7 @@ public class DadosDeExemplo {
                 "Pessoas alérgicas"));
         camomila.adicionarSintoma(colica);
         camomila.adicionarSintoma(ma);
+        camomila.adicionarSintoma(insônia);
         camomila.adicionarFornecedor(casaDasErvas);
         ervaBO.cadastrar(camomila);
 
@@ -84,11 +86,26 @@ public class DadosDeExemplo {
         gengibre.adicionarFornecedor(casaDasErvas);
         gengibre.adicionarFornecedor(mercadinho);
         ervaBO.cadastrar(gengibre);
+
+        Erva mulungu = new Erva(
+                "Mulungu",
+                " Erythrina mulungu",
+                "Relaxante muscular, calmante e ação hipotensora (reduz pressão arterial).",
+                "Chá de casca seca",
+                "Infusão: 1 colher de sopa de casca seca em 1 xícara de água quente, "
+                        + "abafar por 10 minutos e coar.",
+                "Beber 1 xícara  ao dia.",
+                caminhoDaFoto("mulungu"),
+                REFERENCIA_DE_EXEMPLO);
+        mulungu.adicionarContraindicacao(new Contraindicacao(
+                "Gestantes e hipertensos devem procurar orientação antes de usar.",
+                "Gestantes, lactantes e pessoas com pressão alta"));
+        mulungu.adicionarSintoma(insônia);
+        mulungu.adicionarFornecedor(casaDasErvas);
+        ervaBO.cadastrar(mulungu);
     }
 
-    // As fotos ficam na pasta "imagens" (imagens/camomila.jpg, por exemplo).
     // Se o arquivo ainda não existir, cria um vazio no lugar, só pra o cadastro funcionar.
-    // Troque esse arquivo pela foto real, mantendo o mesmo nome.
     private static String caminhoDaFoto(String nome) throws IOException {
         Path pasta = Path.of("imagens");
         Files.createDirectories(pasta);
